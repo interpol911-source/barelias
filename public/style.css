@@ -34,10 +34,27 @@
 /* On narrow phones, vertical scrolling is intentionally retained for readability. */
 @media (max-width: 750px), (max-height: 549px) {html,body{height:auto;overflow:auto}.site{height:auto;overflow:visible}}
 
-/* HEADER-ONLY UPDATE: centered, reference-sized logo; all other UI unchanged */
-.hero {
- background-image: url('assets/reference-sized-logo.jpg'), linear-gradient(90deg,#12091f 0%,#241039 22%,#1d0b34 50%,#241039 78%,#12091f 100%);
- background-repeat: no-repeat, no-repeat;
- background-position: center center, center;
- background-size: auto 100%, cover;
+.preview[hidden]{display:none}#remoteVideos span{left:6px;bottom:4px;color:#fff;text-shadow:0 0 3px #000}
+
+/* Show the whole logo in the header */
+.hero{background:url('assets/BarElias-logo-clean.png') center top/contain no-repeat,linear-gradient(#0b0318f2,#0b0318f2),url('assets/BarElias-logo-clean.png') center/cover,#140a27}
+@media(min-width:751px) and (min-height:550px){.hero{height:clamp(130px,24vh,230px)}}
+@media(max-width:650px){.hero{height:210px;background-size:auto 160px,auto,cover,auto}}
+
+/* Full-width banner: replaces the header background above */
+.hero{background:#140a27 url('assets/BarElias-banner-wide.jpg') center/cover no-repeat}
+@media(min-width:751px) and (min-height:550px){.hero{height:min(16.6vw,30vh);min-height:130px}}
+@media(max-width:750px){.hero{height:190px;background-size:auto 150px;background-position:center top}}
+
+/* Plain chat text, no box behind messages */
+.msg{background:none;border:0;padding:3px 0;margin:4px 0}
+
+/* Desktop: chat on the left three quarters, links and ads on the right */
+.sidebar{display:none}
+@media(min-width:1100px) and (min-height:550px){
+ .site{width:75vw;max-width:none;margin:0}
+ .hero{height:min(12.5vw,30vh)}
+ .sidebar{display:block;position:fixed;top:0;right:0;bottom:6px;width:calc(25vw - 12px);margin-right:6px;overflow-y:auto;border:1px solid var(--line);border-radius:13px;background:#1a0c2b;text-align:center}
+ .sidebar h2{font-size:14px;margin:0;padding:12px;background:#31144b}
 }
+@media(min-width:1100px) and (min-height:550px){.topbuttons{gap:4px}.topbuttons button{font-size:11px;padding:5px 7px}}
