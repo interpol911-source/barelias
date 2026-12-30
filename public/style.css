@@ -1,0 +1,43 @@
+:root{color-scheme:dark;--line:#7443ac;--purple:#8c25e7;--text:#f6eaff}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#31124e,#10071d 70%,#07030f);color:var(--text);font:14px 'Segoe UI',Arial,sans-serif}.site{max-width:1536px;margin:auto;padding:0 12px}button,input,select{font:inherit}button{color:white;cursor:pointer;border:1px solid #8b4abd;border-radius:9px;background:linear-gradient(145deg,#54257e,#2b1646);padding:9px 12px}button:hover{filter:brightness(1.2)}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #dfb4ff;outline-offset:2px}input,select{background:#140b24;border:1px solid #6d3c91;color:#fff;padding:10px;border-radius:8px;min-width:0}.hero{height:clamp(145px,15vw,230px);position:relative;background:#140a27 url('assets/clean-header.png') center center/cover no-repeat;box-shadow:inset 0 -15px 22px #170925;border-radius:0 0 15px 15px}.topbuttons{position:absolute;right:9px;bottom:8px;display:flex;gap:8px;padding:4px;border-radius:12px;background:#160b27c9;backdrop-filter:blur(8px)}.topbuttons button{padding:8px 10px;font-size:13px}.topbuttons #leave{background:#71153d}.rules{display:flex;align-items:center;gap:12px;margin:7px 0 15px;height:44px;padding:0 13px;border:1px solid #b236f5;border-radius:15px;box-shadow:0 0 12px #8d32d455;background:#230a40}.rules strong{font:italic bold 16px Georgia,serif;white-space:nowrap;color:#ffda6a}.ticker{overflow:hidden;white-space:nowrap;flex:1}.ticker span{display:inline-block;padding-left:100%;animation:marquee 26s linear infinite;font:italic 17px Georgia,serif;letter-spacing:.5px;color:#f6ddff}@keyframes marquee{to{transform:translateX(-100%)}}.grid{display:grid;grid-template-columns:320px minmax(0,1fr) 220px;gap:12px;align-items:start}.box{border:1px solid var(--line);border-radius:13px;background:linear-gradient(150deg,#241036,#10091e);overflow:hidden;box-shadow:0 8px 24px #0005}.box h2{font-size:13px;background:#31144b;margin:0;padding:12px 9px;border-bottom:1px solid #65408d}.sidebyside{display:grid;grid-template-columns:1fr 1fr;gap:9px}.roomlist,.people{min-height:315px;padding:6px}.room{width:100%;text-align:left;display:block;background:transparent;border:0;padding:10px 5px;font-size:12px;overflow-wrap:anywhere}.room.active{background:#7125bf}.person{font-size:12px;padding:9px 4px;border-bottom:1px solid #ffffff12;overflow-wrap:anywhere}.wave{display:inline-flex;align-items:center;gap:2px;margin-left:5px}.wave i{height:6px;width:3px;background:#ff991a;animation:wave .6s ease-in-out infinite alternate}.wave i:nth-child(2){animation-delay:.2s}.wave i:nth-child(3){animation-delay:.4s}@keyframes wave{to{height:16px}}.create{margin-top:12px;padding-bottom:12px}.create input,.create select,.create button{display:block;width:calc(100% - 20px);margin:10px}.chat{min-width:0}.chat h1{font-size:19px;margin:0;background:#301249;padding:14px;border-bottom:1px solid #684092}.messages{height:395px;overflow:auto;position:relative;isolation:isolate;padding:14px;background:#130920}.messages:before{content:"";position:absolute;inset:8% 2%;background:url('assets/clean-header.png') center/contain no-repeat;opacity:.08;z-index:-1}.intro{text-align:center;color:#c9a5e8;margin-top:90px;line-height:2}.msg{background:#2b1741;border:1px solid #543175;border-radius:8px;padding:9px;margin:8px 0;overflow-wrap:anywhere}.msg b{color:#f4b6ff}#sendForm{display:flex;gap:7px;padding:10px;border-top:1px solid #6a3c8b}#sendForm input{flex:1}.controls{padding:0 10px 12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}.controls span{color:#c7a8dd;font-size:12px}#ptt.talking{background:linear-gradient(135deg,#ffb545,#ff7400);color:#291400;border-color:#ffc77d;box-shadow:0 0 17px #ff860099}.camera #camToggle{width:100%;display:flex;justify-content:space-between;border:0;border-radius:0;background:#301249;padding:14px}.camera label{display:block;font-size:12px;margin:12px 10px 6px}.camera select{margin:0 10px;width:calc(100% - 20px)}.preview{height:145px;margin:10px;background:#080610;border:1px solid #5a3279;border-radius:9px;position:relative;display:grid;place-items:center;overflow:hidden}.preview video{width:100%;height:100%;object-fit:cover}.preview span{position:absolute;color:#c0a5d0}.camera #cameraButton{margin:0 10px;width:calc(100% - 20px)}.camera p{color:#bba7cd;font-size:11px;line-height:1.5;margin:10px}.bottom{display:flex;justify-content:space-between;gap:8px;margin:14px 0 20px;padding:10px;border:1px solid #57317c;border-radius:12px;color:#bda6d3;font-size:12px}dialog{background:#231136;color:#fff;border:1px solid #a05bcd;border-radius:14px;max-width:min(90vw,460px)}dialog::backdrop{background:#000b}dialog button{margin:6px}.dialogActions{display:flex;justify-content:flex-end}#modalBody{line-height:1.8}#modalBody button{margin:4px}#modalBody label{display:block;margin:8px 0}@media(max-width:1000px){.grid{grid-template-columns:270px minmax(0,1fr)}.camera{grid-column:2}}@media(max-width:650px){.grid{grid-template-columns:1fr}.camera{grid-column:auto}.chat{grid-row:2}.hero{height:150px;background-size:cover}.topbuttons{left:4px;right:4px;justify-content:center;gap:3px}.topbuttons button{font-size:11px;padding:6px}.rules strong{font-size:12px}.ticker span{font-size:13px}.messages{height:320px}}@media(prefers-reduced-motion:reduce){.ticker span,.wave i{animation:none}}
+
+/* Keep the cameras in the rightmost column on desktop and tablet */
+@media(min-width:651px) and (max-width:1000px){.grid{grid-template-columns:230px minmax(0,1fr) 190px;gap:8px}.camera{grid-column:3;grid-row:1}.sidebyside{grid-template-columns:1fr 1fr;gap:5px}.roomlist,.people{padding:3px}.room,.person{font-size:11px}}
+#authDialog{width:min(420px,94vw)}#authDialog input{display:block;width:100%;margin:10px 0}#authError{color:#ffb0bb;min-height:1.4em}
+
+/* ONE-SCREEN DESKTOP LOBBY: the page stays fixed, each content panel scrolls itself. */
+@media (min-width: 751px) and (min-height: 550px) {
+ html,body {height:100%;overflow:hidden}
+ .site {height:100dvh;min-height:0;display:flex;flex-direction:column;overflow:hidden;padding-bottom:6px}
+ .hero {height:clamp(105px,17vh,165px);min-height:105px;flex:0 0 auto;background-size:cover}
+ .rules {height:38px;min-height:38px;flex:0 0 auto;margin:5px 0 8px}
+ .grid {flex:1 1 auto;min-height:0;grid-template-columns:minmax(245px,300px) minmax(0,1fr) minmax(175px,215px);gap:9px;align-items:stretch}
+ .left {min-height:0;display:flex;flex-direction:column;gap:8px}
+ .sidebyside {flex:1 1 auto;min-height:0;grid-template-columns:1fr 1fr;gap:7px}
+ .sidebyside .box {display:flex;flex-direction:column;min-height:0}
+ .roomlist,.people {min-height:0;flex:1;overflow-y:auto;overscroll-behavior:contain}
+ .create {flex:0 0 auto;margin:0;padding-bottom:6px}
+ .create input,.create select,.create button {margin:5px 9px;width:calc(100% - 18px);padding:7px}
+ .box h2 {padding:8px 6px}
+ .room {padding:7px 3px}
+ .person {padding:7px 3px}
+ .chat {display:flex;flex-direction:column;min-height:0}
+ .chat h1 {flex:0 0 auto;font-size:17px;padding:10px}
+ .messages {height:auto;flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+ #sendForm {flex:0 0 auto;padding:7px}
+ .controls {flex:0 0 auto;padding:0 8px 8px}
+ .camera {grid-column:3;grid-row:1;min-height:0;display:flex;flex-direction:column}
+ .camera #camToggle {flex:0 0 auto;padding:10px}
+ #camPanel {min-height:0;overflow-y:auto;overscroll-behavior:contain}
+ .preview {height:clamp(85px,18vh,145px)}
+ .bottom {flex:0 0 auto;margin:7px 0 0;padding:7px}
+}
+/* On narrow phones, vertical scrolling is intentionally retained for readability. */
+@media (max-width: 750px), (max-height: 549px) {html,body{height:auto;overflow:auto}.site{height:auto;overflow:visible}}
+
+/* HEADER-ONLY UPDATE: centered, reference-sized logo; all other UI unchanged */
+.hero {
+ background-image: url('assets/reference-sized-logo.jpg'), linear-gradient(90deg,#12091f 0%,#241039 22%,#1d0b34 50%,#241039 78%,#12091f 100%);
+ background-repeat: no-repeat, no-repeat;
+ background-position: center center, center;
+ background-size: auto 100%, cover;
+}
