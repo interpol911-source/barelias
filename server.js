@@ -1,5 +1,5 @@
 const express=require('express'),http=require('http'),crypto=require('crypto'),fs=require('fs'),path=require('path'),{Server}=require('socket.io');
-const app=express(),server=http.createServer(app),io=new Server(server,{pingInterval:10000,pingTimeout:10000,maxHttpBufferSize:3e6});app.use(express.static('public'));
+const app=express(),server=http.createServer(app),io=new Server(server,{pingInterval:10000,pingTimeout:10000,maxHttpBufferSize:3e6});app.use(express.static('public'));require('./news').start(app);
 const userPath=path.join(__dirname,'users.json');let accounts={};try{accounts=JSON.parse(fs.readFileSync(userPath,'utf8'));}catch{}const save=()=>fs.writeFileSync(userPath,JSON.stringify(accounts,null,2),{mode:0o600});
 const ownerName=String(process.env.OWNER_USERNAME||'').trim(),ownerKey=ownerName.toLowerCase(),ownerPass=String(process.env.OWNER_PASSWORD||''),hasOwner=/^[A-Za-z0-9_]{3,20}$/.test(ownerName)&&ownerPass.length>=8;
 if(hasOwner){const salt=crypto.randomBytes(16).toString('hex');accounts[ownerKey]={username:ownerName,salt,hash:crypto.scryptSync(ownerPass,salt,64).toString('hex')};}else console.warn('Set OWNER_USERNAME and OWNER_PASSWORD to enable the owner account');

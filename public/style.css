@@ -63,3 +63,11 @@
 #ptt{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 #ptt.free{background:#146c3a}#ptt.busy{background:#a3152b}#ptt.talking{background:linear-gradient(135deg,#ffb545,#ff7400)}
 .dialogActions{flex-wrap:wrap}
+
+/* Watermark stays still while messages scroll */
+.messages:before{display:none}
+.messages{background:linear-gradient(#130920b3,#130920b3),url('assets/BarElias-logo-clean.png') center/contain no-repeat,#130920}
+#watch{padding:14px 10px}#watch svg{display:block;width:min(90%,240px);margin:10px auto 0}#today{color:#ffda6a;font:italic bold 15px Georgia,serif}
+
+#watch svg image{opacity:.4}
+#news{list-style:none;margin:0;padding:6px 10px;text-align:left;font-size:12px;line-height:1.4}#news li{padding:7px 0;border-bottom:1px solid #ffffff18}#news a{color:#e9d4ff;text-decoration:none}#news a:hover{text-decoration:underline}.sidebar .source{font-size:11px;color:#bba7cd;margin:4px 0 10px}

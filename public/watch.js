@@ -1,0 +1,6 @@
+(()=>{const root=document.getElementById('watch');
+let marks='';for(let i=0;i<60;i++)marks+=`<line x1="100" y1="8" x2="100" y2="${i%5?12:18}" stroke="#ffda6a" stroke-width="${i%5?1:3}" transform="rotate(${i*6} 100 100)"/>`;
+root.innerHTML=`<div id="today"></div><svg viewBox="0 0 200 200" role="img" aria-label="Analog clock"><defs><clipPath id="face"><circle cx="100" cy="100" r="92"/></clipPath></defs><image href="assets/watch-face.png" x="8" y="8" width="184" height="184" clip-path="url(#face)"/><circle cx="100" cy="100" r="95" fill="none" stroke="#d9a32b" stroke-width="7"/>${marks}<g stroke-linecap="round" style="filter:drop-shadow(0 0 2px #000)"><line id="hh" x1="100" y1="108" x2="100" y2="52" stroke="#fff" stroke-width="6"/><line id="mh" x1="100" y1="112" x2="100" y2="28" stroke="#fff" stroke-width="4"/><line id="sh" x1="100" y1="118" x2="100" y2="22" stroke="#ff991a" stroke-width="2"/></g><circle cx="100" cy="100" r="5" fill="#ffda6a"/></svg>`;
+const turn=(id,deg)=>document.getElementById(id).setAttribute('transform',`rotate(${deg} 100 100)`);
+function tick(){const d=new Date(),s=d.getSeconds(),m=d.getMinutes()+s/60;turn('sh',s*6);turn('mh',m*6);turn('hh',(d.getHours()%12+m/60)*30);document.getElementById('today').textContent=d.toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'});}
+tick();setInterval(tick,1000);})();
